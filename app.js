@@ -19,7 +19,7 @@ app.get('/tasks', async (req, res) => {
   const count = Number(req.query.count) || 0;
 
   const sortOption = { createdAt: sort === "oldest" ? 'asc' : 'desc' };
-  const tasks = await Task.find({isComplete: true}).sort(sortOption).limit(count);
+  const tasks = await Task.find({}).sort(sortOption).limit(count);
 
   res.send(tasks);
 
